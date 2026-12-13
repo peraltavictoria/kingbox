@@ -90,6 +90,16 @@ const obtenerClases = async (
   return mapa;
 };
 
+export const darDeBaja = async (id: string): Promise<Alumno | null> => {
+  const filas = await db
+    .update(alumnos)
+    .set({ estado: "baja", bajaEn: new Date() })
+    .where(and(eq(alumnos.id, id), eq(alumnos.estado, "activo")))
+    .returning();
+
+  return filas[0] ?? null;
+};
+
 export const listarAlumnos = async (
   filtros: FiltrosAlumnos,
 ): Promise<PaginaAlumnos> => {
