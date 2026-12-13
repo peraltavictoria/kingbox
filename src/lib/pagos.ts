@@ -35,6 +35,25 @@ export const listarPagos = async (opciones?: {
   }));
 };
 
+export const obtenerUltimaCuotaConfirmada = async (
+  alumnoId: string,
+): Promise<string | null> => {
+  const filas = await db
+    .select({ fechaPago: pagos.fechaPago })
+    .from(pagos)
+    .where(
+      and(
+        eq(pagos.alumnoId, alumnoId),
+        eq(pagos.tipo, "cuota"),
+        eq(pagos.estado, "confirmado"),
+      ),
+    )
+    .orderBy(desc(pagos.fechaPago))
+    .limit(1);
+
+  return filas[0]?.fechaPago ?? null;
+};
+
 export const insertarPago = async (datos: DatosPago): Promise<Pago> => {
   const filas = await db
     .insert(pagos)
