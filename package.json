@@ -16,6 +16,8 @@
     "db:dueno": "tsx src/db/crear-dueno.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@base-ui/react": "^1.9.0",
     "@neondatabase/serverless": "^1.2.2",
     "better-auth": "^1.7.30",
