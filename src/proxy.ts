@@ -11,7 +11,7 @@ export const proxy = (request: NextRequest) => {
   const cookieSesion = getSessionCookie(request);
 
   if (!cookieSesion) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   return NextResponse.next();
