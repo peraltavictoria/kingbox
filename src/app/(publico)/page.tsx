@@ -1,5 +1,6 @@
 import { Contenedor } from "@/components/publico/contenedor";
 import { Hero } from "@/components/publico/hero";
+import { SeccionHorarios } from "@/components/publico/seccion-horarios";
 import { TarjetaClase } from "@/components/publico/tarjeta-clase";
 import { listarClasesPublicas } from "@/lib/clases";
 
@@ -38,6 +39,8 @@ export default async function Inicio() {
           )}
         </Contenedor>
       </section>
+
+      <SeccionHorarios clases={clases} />
     </>
   );
 }

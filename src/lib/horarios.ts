@@ -17,3 +17,5 @@ export const DIAS_COMPLETOS = [
   "Viernes",
   "Sábado",
 ] as const;
+
+export const formatearHora = (hora: string): string => hora.slice(0, 5);

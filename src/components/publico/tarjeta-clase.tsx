@@ -13,7 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { ClaseConHorarios } from "@/lib/clases";
-import { DIAS_CORTOS } from "@/lib/horarios";
+import { DIAS_CORTOS, formatearHora } from "@/lib/horarios";
 import { urlPublicaArchivo } from "@/lib/r2";
 
 export const TarjetaClase = ({ clase }: { clase: ClaseConHorarios }) => {
@@ -70,7 +70,7 @@ export const TarjetaClase = ({ clase }: { clase: ClaseConHorarios }) => {
         {clase.horarios.slice(0, 3).map((horario) => (
           <span key={horario.id} className="inline-flex items-center gap-1.5">
             <Clock className="size-3.5 text-primary" />
-            {DIAS_CORTOS[horario.dia]} {horario.horaInicio}
+            {DIAS_CORTOS[horario.dia]} {formatearHora(horario.horaInicio)}
           </span>
         ))}
       </CardContent>
