@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { desactivarClase, insertarClase, modificarClase } from "@/lib/clases";
 import { exigirDueno } from "@/lib/sesion";
 import {
@@ -22,6 +22,7 @@ export const crearClase = async (datos: unknown) => {
 
   revalidatePath("/admin/clases");
   revalidatePath("/");
+  updateTag("clases");
 
   return { ok: true, clase };
 };
@@ -43,6 +44,7 @@ export const actualizarClase = async (datos: unknown) => {
 
   revalidatePath("/admin/clases");
   revalidatePath("/");
+  updateTag("clases");
 
   return { ok: true, clase };
 };
@@ -64,6 +66,7 @@ export const darDeBajaClase = async (datos: unknown) => {
 
   revalidatePath("/admin/clases");
   revalidatePath("/");
+  updateTag("clases");
 
   return { ok: true, clase };
 };

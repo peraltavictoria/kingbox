@@ -1,4 +1,5 @@
 import { asc, eq, inArray } from "drizzle-orm";
+import { cacheTag } from "next/cache";
 import { db } from "@/db";
 import { clases, horarios, type Clase, type Horario } from "@/db/schema";
 import type { DatosClase, DatosClaseActualizada } from "./validaciones/clases";
@@ -59,6 +60,9 @@ export const listarClases = async (): Promise<ClaseConHorarios[]> => {
 };
 
 export const listarClasesPublicas = async (): Promise<ClaseConHorarios[]> => {
+  "use cache";
+  cacheTag("clases");
+
   const filas = await db
     .select()
     .from(clases)
