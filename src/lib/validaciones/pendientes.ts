@@ -15,7 +15,10 @@ export const comprobanteClaveSchema = z.object({
     .trim()
     .min(1)
     .max(200)
-    .refine((clave) => clave.startsWith("comprobantes/"), {
-      message: "Comprobante inválido",
-    }),
+    .refine(
+      (clave) =>
+        clave.startsWith("comprobantes/") &&
+        clave.length > "comprobantes/".length,
+      { message: "Comprobante inválido" },
+    ),
 });
