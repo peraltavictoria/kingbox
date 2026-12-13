@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const fuenteTexto = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const fuenteMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const fuenteTitulos = Big_Shoulders({
+  variable: "--font-big-shoulders",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "King Boxing",
+  description:
+    "Club de kickboxing. Conocé las clases, los horarios y sumate a King Boxing.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="es-AR"
+      className={`${fuenteTexto.variable} ${fuenteMono.variable} ${fuenteTitulos.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">{children}</body>
+    </html>
+  );
+}
