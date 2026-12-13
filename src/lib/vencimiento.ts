@@ -40,3 +40,20 @@ export const calcularEstadoPago = (opciones: {
 
   return opciones.hoy <= opciones.vencimiento ? "pagado" : "impago";
 };
+
+export const ultimosMeses = (opciones: {
+  cantidad: number;
+  hoy: string;
+}): string[] => {
+  const [anio, mes] = opciones.hoy.split("-").map(Number);
+  const meses = [];
+
+  for (let indice = opciones.cantidad - 1; indice >= 0; indice--) {
+    const numero = anio * 12 + (mes - 1) - indice;
+    const anioMes = Math.floor(numero / 12);
+    const mesMes = (numero % 12) + 1;
+    meses.push(`${anioMes}-${String(mesMes).padStart(2, "0")}`);
+  }
+
+  return meses;
+};

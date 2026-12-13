@@ -32,7 +32,7 @@ export type PaginaAlumnos = {
   totalPaginas: number;
 };
 
-const obtenerUltimasCuotas = async (
+export const obtenerUltimasCuotas = async (
   ids: string[],
 ): Promise<Map<string, string>> => {
   if (ids.length === 0) {
