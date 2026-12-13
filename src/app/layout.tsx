@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,6 +16,7 @@ const fuenteMono = Geist_Mono({
 const fuenteTitulos = Big_Shoulders({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     "Club de kickboxing. Conocé las clases, los horarios y sumate a King Boxing.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="es-AR"
