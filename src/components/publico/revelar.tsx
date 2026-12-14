@@ -33,23 +33,27 @@ export const Revelar = ({
       return;
     }
 
-    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducir.matches) {
-      const marco = window.requestAnimationFrame(() => {
-        setVisible(true);
-      });
-      return () => window.cancelAnimationFrame(marco);
-    }
+    const actualizar = () => {
+      const rect = nodo.getBoundingClientRect();
+      const alto = window.innerHeight || document.documentElement.clientHeight;
+      const margen = alto * 0.1;
+      setVisible(rect.top < alto - margen && rect.bottom > margen);
+    };
 
-    const observador = new IntersectionObserver(
-      ([entrada]) => {
-        setVisible(entrada.isIntersecting);
-      },
-      { threshold: 0.1, rootMargin: "-8% 0px -8% 0px" },
-    );
+    const marco = window.requestAnimationFrame(actualizar);
+    window.addEventListener("scroll", actualizar, { passive: true });
+    document.addEventListener("scroll", actualizar, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("resize", actualizar);
 
-    observador.observe(nodo);
-    return () => observador.disconnect();
+    return () => {
+      window.cancelAnimationFrame(marco);
+      window.removeEventListener("scroll", actualizar);
+      document.removeEventListener("scroll", actualizar, true);
+      window.removeEventListener("resize", actualizar);
+    };
   }, []);
 
   return (
