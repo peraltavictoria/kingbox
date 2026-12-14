@@ -43,7 +43,7 @@ export const Revelar = ({
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out",
+        "transition-all duration-1000 ease-out",
         visible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0",
         className,
       )}
