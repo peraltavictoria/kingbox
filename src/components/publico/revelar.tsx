@@ -33,32 +33,38 @@ export const Revelar = ({
       return;
     }
 
+    let frame = 0;
     const actualizar = () => {
+      frame = 0;
       const rect = nodo.getBoundingClientRect();
       const alto = window.innerHeight || document.documentElement.clientHeight;
-      const margen = alto * 0.1;
-      setVisible(rect.top < alto - margen && rect.bottom > margen);
+      setVisible(rect.bottom > alto * 0.08 && rect.top < alto * 0.92);
     };
 
-    const marco = window.requestAnimationFrame(actualizar);
-    const t = window.setTimeout(actualizar, 120);
-    window.addEventListener("scroll", actualizar, { passive: true });
-    window.addEventListener("resize", actualizar);
-    window.addEventListener("load", actualizar);
+    const pedir = () => {
+      if (frame) {
+        return;
+      }
+      frame = window.requestAnimationFrame(actualizar);
+    };
+
+    actualizar();
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
 
     return () => {
-      window.cancelAnimationFrame(marco);
-      window.clearTimeout(t);
-      window.removeEventListener("scroll", actualizar);
-      window.removeEventListener("resize", actualizar);
-      window.removeEventListener("load", actualizar);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+      window.removeEventListener("scroll", pedir);
+      window.removeEventListener("resize", pedir);
     };
   }, []);
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: visible ? `${demora}ms` : "0ms" }}
+      style={{ transitionDelay: visible ? demora + "ms" : "0ms" }}
       className={cn(
         "transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity]",
         visible ? "translate-x-0 translate-y-0 opacity-100" : oculto[direccion],
