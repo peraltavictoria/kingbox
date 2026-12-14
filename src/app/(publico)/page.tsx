@@ -29,14 +29,14 @@ export default async function Inicio() {
               Nuestras clases
             </h2>
             <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-              Eleg� la disciplina que m�s va con vos. Todas las clases se
+              Elegí la disciplina que más va con vos. Todas las clases se
               adaptan a distintos niveles y las dictan entrenadores del club.
             </p>
           </div>
 
           {clases.length === 0 ? (
             <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-              Estamos armando la grilla de clases. Volv� a visitarnos pronto.
+              Estamos armando la grilla de clases. Volvé a visitarnos pronto.
             </p>
           ) : (
             <div className="mt-12 grid gap-6 md:grid-cols-2">
