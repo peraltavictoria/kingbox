@@ -21,7 +21,6 @@ export const Revelar = ({
     }
 
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
-
     if (reducir.matches) {
       const marco = window.requestAnimationFrame(() => {
         setVisible(true);
@@ -29,23 +28,29 @@ export const Revelar = ({
       return () => window.cancelAnimationFrame(marco);
     }
 
-    const observador = new IntersectionObserver(
-      ([entrada]) => {
-        setVisible(entrada.isIntersecting);
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" },
-    );
+    const actualizar = () => {
+      const rect = nodo.getBoundingClientRect();
+      const alto = window.innerHeight || document.documentElement.clientHeight;
+      const visibleAhora = rect.top < alto * 0.9 && rect.bottom > alto * 0.1;
+      setVisible(visibleAhora);
+    };
 
-    observador.observe(nodo);
-    return () => observador.disconnect();
+    actualizar();
+    window.addEventListener("scroll", actualizar, { passive: true });
+    window.addEventListener("resize", actualizar);
+
+    return () => {
+      window.removeEventListener("scroll", actualizar);
+      window.removeEventListener("resize", actualizar);
+    };
   }, []);
 
   return (
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out will-change-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0",
+        "transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
+        visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
         className,
       )}
     >
