@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Contenedor } from "@/components/publico/contenedor";
+import { Revelar } from "@/components/publico/revelar";
 import type { Entrenador } from "@/db/schema";
 import { urlPublicaArchivo } from "@/lib/r2";
 
@@ -58,7 +59,7 @@ export const SeccionEntrenadores = ({
 }) => (
   <section id="entrenadores" className="scroll-mt-20 bg-background py-24">
     <Contenedor>
-      <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <Revelar className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
             El equipo
@@ -73,16 +74,20 @@ export const SeccionEntrenadores = ({
         <p className="font-heading text-sm uppercase tracking-[0.25em] text-muted-foreground">
           King Boxing
         </p>
-      </div>
+      </Revelar>
 
       {entrenadores.length === 0 ? (
-        <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-          Pronto vamos a presentar al equipo.
-        </p>
+        <Revelar>
+          <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
+            Pronto vamos a presentar al equipo.
+          </p>
+        </Revelar>
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {entrenadores.map((entrenador) => (
-            <TarjetaEntrenador key={entrenador.id} entrenador={entrenador} />
+            <Revelar key={entrenador.id}>
+              <TarjetaEntrenador entrenador={entrenador} />
+            </Revelar>
           ))}
         </div>
       )}

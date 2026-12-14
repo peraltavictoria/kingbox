@@ -5,6 +5,7 @@ import { SeccionCuota } from "@/components/publico/seccion-cuota";
 import { SeccionEntrenadores } from "@/components/publico/seccion-entrenadores";
 import { SeccionHorarios } from "@/components/publico/seccion-horarios";
 import { TarjetaClase } from "@/components/publico/tarjeta-clase";
+import { Revelar } from "@/components/publico/revelar";
 import { listarAvisosPublicos } from "@/lib/avisos";
 import { listarClasesPublicas } from "@/lib/clases";
 import { obtenerConfiguracionPublica } from "@/lib/configuracion";
@@ -24,7 +25,7 @@ export default async function Inicio() {
 
       <section id="clases" className="scroll-mt-20 bg-background py-24">
         <Contenedor>
-          <div className="max-w-2xl">
+          <Revelar className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
               Entrenamiento
             </p>
@@ -35,16 +36,20 @@ export default async function Inicio() {
               Elegí la disciplina que más va con vos. Todas las clases se
               adaptan a distintos niveles y las dictan entrenadores del club.
             </p>
-          </div>
+          </Revelar>
 
           {clases.length === 0 ? (
-            <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-              Estamos armando la grilla de clases. Volvé a visitarnos pronto.
-            </p>
+            <Revelar>
+              <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
+                Estamos armando la grilla de clases. Volvé a visitarnos pronto.
+              </p>
+            </Revelar>
           ) : (
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {clases.map((clase) => (
-                <TarjetaClase key={clase.id} clase={clase} />
+                <Revelar key={clase.id}>
+                  <TarjetaClase clase={clase} />
+                </Revelar>
               ))}
             </div>
           )}

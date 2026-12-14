@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ExternalLink } from "lucide-react";
 import { Contenedor } from "@/components/publico/contenedor";
+import { Revelar } from "@/components/publico/revelar";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -87,7 +88,7 @@ export const SeccionAvisos = ({ avisos }: { avisos: Aviso[] }) => (
     className="scroll-mt-20 border-y border-border bg-muted/30 py-24"
   >
     <Contenedor>
-      <div className="max-w-2xl">
+      <Revelar className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
           Novedades
         </p>
@@ -97,16 +98,20 @@ export const SeccionAvisos = ({ avisos }: { avisos: Aviso[] }) => (
         <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
           Clases especiales, torneos y novedades del club.
         </p>
-      </div>
+      </Revelar>
 
       {avisos.length === 0 ? (
-        <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-          No hay avisos por ahora.
-        </p>
+        <Revelar>
+          <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
+            No hay avisos por ahora.
+          </p>
+        </Revelar>
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {avisos.map((aviso) => (
-            <TarjetaAviso key={aviso.id} aviso={aviso} />
+            <Revelar key={aviso.id}>
+              <TarjetaAviso aviso={aviso} />
+            </Revelar>
           ))}
         </div>
       )}

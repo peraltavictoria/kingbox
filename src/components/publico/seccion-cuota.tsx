@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Landmark, Ticket, Wallet } from "lucide-react";
 import { cn } from "cn";
 import { Contenedor } from "@/components/publico/contenedor";
+import { Revelar } from "@/components/publico/revelar";
 import { buttonVariants } from "@/components/ui/button";
 import type { ConfiguracionPublica } from "@/lib/configuracion";
 import { formatearPrecio } from "@/lib/formato";
@@ -29,7 +30,7 @@ export const SeccionCuota = ({
 }) => (
   <section id="cuota" className="scroll-mt-20 bg-background py-24">
     <Contenedor>
-      <div className="max-w-2xl">
+      <Revelar className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
           Membresía
         </p>
@@ -40,9 +41,9 @@ export const SeccionCuota = ({
           Sin letra chica: una inscripción única y una cuota mensual. Podés
           pagar en efectivo en el club o por transferencia.
         </p>
-      </div>
+      </Revelar>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      <Revelar className="mt-12 grid gap-6 lg:grid-cols-3">
         <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
@@ -118,7 +119,7 @@ export const SeccionCuota = ({
             inscripción. Si pagás en efectivo, lo registramos en el club.
           </p>
         </div>
-      </div>
+      </Revelar>
     </Contenedor>
   </section>
 );
