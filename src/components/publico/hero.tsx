@@ -35,8 +35,8 @@ export const Hero = () => (
         </div>
 
         <h1 className="mt-8 font-heading text-[4.5rem] uppercase leading-[0.82] sm:text-8xl xl:text-[9.5rem]">
-          <span className="block">Entren�</span>
-          <span className="block text-primary">con todo.</span>
+          <span className="block">Entrená</span>
+          <span className="block text-primary">fuerte.</span>
         </h1>
 
         <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
