@@ -20,11 +20,9 @@ export const Revelar = ({
       return;
     }
 
-    const reducir = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (reducir) {
+    if (reducir.matches) {
       const marco = window.requestAnimationFrame(() => {
         setVisible(true);
       });
@@ -35,7 +33,7 @@ export const Revelar = ({
       ([entrada]) => {
         setVisible(entrada.isIntersecting);
       },
-      { threshold: 0.15 },
+      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" },
     );
 
     observador.observe(nodo);
@@ -46,8 +44,8 @@ export const Revelar = ({
     <div
       ref={ref}
       className={cn(
-        "transition duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        "transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
+        visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
         className,
       )}
     >
