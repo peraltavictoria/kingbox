@@ -73,7 +73,7 @@ const TarjetaAviso = ({ aviso }: { aviso: Aviso }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
-            Ver m?s
+            Ver más
             <ExternalLink className="size-3.5" />
           </Link>
         </CardContent>

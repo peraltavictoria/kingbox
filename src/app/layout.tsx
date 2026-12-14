@@ -22,7 +22,7 @@ const fuenteTitulos = Big_Shoulders({
 export const metadata: Metadata = {
   title: "King Boxing",
   description:
-    "Club de kickboxing. Conoc? las clases, los horarios y sumate a King Boxing.",
+    "Club de kickboxing. Conocé las clases, los horarios y sumate a King Boxing.",
   icons: {
     icon: "/icon.jpg",
     apple: "/icon.jpg",

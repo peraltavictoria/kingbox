@@ -74,7 +74,7 @@ export const SeccionEntrenadores = ({
             Entrenadores
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-            Gente que sabe ense?ar, corregir y exigirte en cada clase.
+            Gente que sabe enseñar, corregir y exigirte en cada clase.
           </p>
         </div>
         <p className="font-heading text-sm uppercase tracking-[0.25em] text-muted-foreground">
