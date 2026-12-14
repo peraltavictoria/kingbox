@@ -29,6 +29,13 @@ export const estadoPago = pgEnum("estado_pago", [
   "rechazado",
 ]);
 
+export const tipoAviso = pgEnum("tipo_aviso", [
+  "clase",
+  "torneo",
+  "evento",
+  "aviso",
+]);
+
 export const alumnos = pgTable(
   "alumnos",
   {
@@ -134,6 +141,25 @@ export const config = pgTable("config", {
   titular: text("titular").notNull().default(""),
 });
 
+export const avisos = pgTable(
+  "avisos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    titulo: text("titulo").notNull(),
+    texto: text("texto").notNull(),
+    tipo: tipoAviso("tipo").notNull().default("aviso"),
+    fecha: date("fecha"),
+    imagenClave: text("imagen_clave"),
+    link: text("link"),
+    activo: boolean("activo").notNull().default(true),
+    orden: integer("orden").notNull().default(0),
+    creadoEn: timestamp("creado_en", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (tabla) => [index("avisos_activo_idx").on(tabla.activo)],
+);
+
 export type Alumno = typeof alumnos.$inferSelect;
 export type NuevoAlumno = typeof alumnos.$inferInsert;
 export type Clase = typeof clases.$inferSelect;
@@ -148,6 +174,8 @@ export type Pago = typeof pagos.$inferSelect;
 export type NuevoPago = typeof pagos.$inferInsert;
 export type Config = typeof config.$inferSelect;
 export type NuevaConfig = typeof config.$inferInsert;
+export type Aviso = typeof avisos.$inferSelect;
+export type NuevoAviso = typeof avisos.$inferInsert;
 
 export const usuarios = pgTable("usuarios", {
   id: text("id").primaryKey(),

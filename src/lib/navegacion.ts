@@ -1,6 +1,6 @@
 export const ENLACES_PUBLICOS = [
   { href: "/#clases", etiqueta: "Clases" },
   { href: "/#horarios", etiqueta: "Horarios" },
-  { href: "/#entrenadores", etiqueta: "Entrenadores" },
+  { href: "/#avisos", etiqueta: "Avisos" },
   { href: "/#cuota", etiqueta: "Cuota" },
 ] as const;

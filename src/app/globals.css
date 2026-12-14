@@ -129,6 +129,10 @@
   --sidebar-ring: oklch(0.6 0.22 27);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -139,6 +143,22 @@
   html {
     @apply font-sans;
   }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-heading {
+  font-optical-sizing: none;
+  text-transform: uppercase;
+  font-variation-settings: "opsz" 72;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(circle, #d4d4d8 0 0.9px, transparent 0.9px);
+  background-size: 8px 8px;
+  background-position: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

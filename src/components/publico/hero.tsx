@@ -4,48 +4,37 @@ import { cn } from "cn";
 import { Contenedor } from "@/components/publico/contenedor";
 import { buttonVariants } from "@/components/ui/button";
 
-const ETIQUETAS = [
-  { texto: "Kickboxing", posicion: "left-0 top-6 sm:left-2" },
-  { texto: "Boxing fitness", posicion: "right-0 top-16 sm:right-2" },
-  {
-    texto: "Defensa personal",
-    posicion: "bottom-10 left-4 sm:left-8",
-  },
-] as const;
-
 export const Hero = () => (
   <section
     id="inicio"
-    className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-black text-white"
+    className="relative isolate overflow-hidden border-b border-white/10 bg-black text-white"
   >
     <div
       aria-hidden
-      className="fondo-puntos pointer-events-none absolute inset-0 -z-20 text-white/10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
+      className="dot-pattern pointer-events-none absolute inset-0 -z-20 opacity-15 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"
     />
     <div
       aria-hidden
-      className="pointer-events-none absolute -left-40 -top-40 -z-10 size-[34rem] rounded-full bg-primary/20 blur-3xl"
-    />
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -bottom-48 right-0 -z-10 size-[30rem] rounded-full bg-primary/10 blur-3xl"
-    />
+      className="pointer-events-none absolute -right-16 top-10 -z-10 hidden font-heading text-[18rem] leading-none text-white/[0.03] select-none lg:block"
+    >
+      KB
+    </div>
 
-    <Contenedor className="grid gap-16 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
+    <Contenedor className="grid min-h-[calc(100svh-4rem)] gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-24">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary sm:text-sm">
-          Kickboxing · Boxing fitness · Defensa personal
+          Club de kickboxing
         </p>
-        <h1 className="mt-5 max-w-3xl font-heading text-6xl uppercase leading-[0.85] sm:text-7xl xl:text-8xl">
-          Entrená fuerte.
+        <h1 className="mt-6 max-w-4xl font-heading text-7xl uppercase leading-[0.82] sm:text-8xl xl:text-[9rem]">
+          Entren�
           <br />
-          <span className="text-primary">Viví King Boxing.</span>
+          <span className="text-primary">fuerte.</span>
         </h1>
-        <p className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg">
-          Técnica, fuerza y disciplina en cada clase. Un club para arrancar
-          desde cero, mejorar tu nivel o prepararte para competir.
+        <p className="mt-8 max-w-xl border-l-2 border-primary pl-5 text-base leading-7 text-white/65 sm:text-lg">
+          Kickboxing, boxing fitness y defensa personal. T�cnica real,
+          disciplina y un equipo que te exige y te acompa�a desde el primer d�a.
         </p>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link
             href="/inscripcion"
             className={cn(
@@ -68,44 +57,21 @@ export const Hero = () => (
         </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-md items-center justify-center pb-6 pt-10 lg:pb-0 lg:pt-0">
-        {ETIQUETAS.map((etiqueta, indice) => (
-          <span
-            key={etiqueta.texto}
-            aria-hidden
-            className={cn(
-              "absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-black/70 px-4 py-2 text-xs font-medium uppercase tracking-widest text-white/80 backdrop-blur sm:inline-flex",
-              indice % 2 === 0 ? "animate-float" : "animate-float-offset",
-              etiqueta.posicion,
-            )}
-          >
-            <span className="size-1.5 rounded-full bg-primary" />
-            {etiqueta.texto}
-          </span>
-        ))}
-
-        <div className="relative flex size-64 items-center justify-center sm:size-80">
-          <div
-            aria-hidden
-            className="absolute inset-0 animate-float-offset rounded-full border border-primary/35"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-6 animate-float rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-sm"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-16 rounded-full bg-primary/20 blur-2xl"
-          />
-          <div className="relative flex animate-float flex-col items-center gap-1">
-            <span className="font-heading text-8xl font-bold leading-[0.8] text-primary">
-              KB
-            </span>
-            <span className="font-heading text-sm uppercase tracking-[0.45em] text-white/75">
-              King Boxing
-            </span>
+      <div className="grid gap-px border border-white/10 bg-white/10 lg:self-center">
+        {[
+          { valor: "3", texto: "disciplinas" },
+          { valor: "6", texto: "d�as de entrenamiento" },
+          { valor: "1", texto: "equipo que te banca" },
+        ].map((item) => (
+          <div key={item.texto} className="bg-black px-6 py-6 sm:px-8">
+            <p className="font-heading text-5xl leading-none text-primary sm:text-6xl">
+              {item.valor}
+            </p>
+            <p className="mt-2 text-sm uppercase tracking-[0.2em] text-white/55">
+              {item.texto}
+            </p>
           </div>
-        </div>
+        ))}
       </div>
     </Contenedor>
   </section>

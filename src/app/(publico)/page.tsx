@@ -1,15 +1,18 @@
 import { Contenedor } from "@/components/publico/contenedor";
 import { Hero } from "@/components/publico/hero";
+import { SeccionAvisos } from "@/components/publico/seccion-avisos";
 import { SeccionCuota } from "@/components/publico/seccion-cuota";
 import { SeccionHorarios } from "@/components/publico/seccion-horarios";
 import { TarjetaClase } from "@/components/publico/tarjeta-clase";
+import { listarAvisosPublicos } from "@/lib/avisos";
 import { listarClasesPublicas } from "@/lib/clases";
 import { obtenerConfiguracionPublica } from "@/lib/configuracion";
 
 export default async function Inicio() {
-  const [clases, configuracion] = await Promise.all([
+  const [clases, configuracion, avisos] = await Promise.all([
     listarClasesPublicas(),
     obtenerConfiguracionPublica(),
+    listarAvisosPublicos(),
   ]);
 
   return (
@@ -26,14 +29,14 @@ export default async function Inicio() {
               Nuestras clases
             </h2>
             <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-              Elegí la disciplina que más va con vos. Todas las clases se
+              Eleg� la disciplina que m�s va con vos. Todas las clases se
               adaptan a distintos niveles y las dictan entrenadores del club.
             </p>
           </div>
 
           {clases.length === 0 ? (
             <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-              Estamos armando la grilla de clases. Volvé a visitarnos pronto.
+              Estamos armando la grilla de clases. Volv� a visitarnos pronto.
             </p>
           ) : (
             <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -48,6 +51,8 @@ export default async function Inicio() {
       <SeccionHorarios clases={clases} />
 
       <SeccionCuota configuracion={configuracion} />
+
+      <SeccionAvisos avisos={avisos} />
     </>
   );
 }

@@ -15,6 +15,13 @@
       "when": 1797126161847,
       "tag": "0001_broad_mole_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797225884501,
+      "tag": "0002_avisos",
+      "breakpoints": true
     }
   ]
 }
