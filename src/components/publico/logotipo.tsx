@@ -11,9 +11,9 @@ export const Logotipo = ({ className }: { className?: string }) => (
     <Image
       src="/logo-kingbox.jpg"
       alt=""
-      width={40}
-      height={40}
-      className="size-10 rounded-full object-cover"
+      width={56}
+      height={56}
+      className="size-12 rounded-full object-cover ring-1 ring-white/15"
       priority
     />
     <span className="font-heading text-2xl font-semibold uppercase leading-none tracking-wide">
