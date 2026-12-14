@@ -12,7 +12,7 @@ export const Revelar = ({
   className?: string;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const nodo = ref.current;
@@ -22,26 +22,35 @@ export const Revelar = ({
 
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducir.matches) {
-      const marco = window.requestAnimationFrame(() => {
-        setVisible(true);
-      });
-      return () => window.cancelAnimationFrame(marco);
+      return;
     }
 
-    const actualizar = () => {
+    const actualizar = (entrada?: IntersectionObserverEntry) => {
+      if (entrada) {
+        setVisible(entrada.isIntersecting);
+        return;
+      }
       const rect = nodo.getBoundingClientRect();
       const alto = window.innerHeight || document.documentElement.clientHeight;
-      const visibleAhora = rect.top < alto * 0.9 && rect.bottom > alto * 0.1;
-      setVisible(visibleAhora);
+      setVisible(rect.top < alto * 0.92 && rect.bottom > alto * 0.08);
     };
 
-    actualizar();
-    window.addEventListener("scroll", actualizar, { passive: true });
-    window.addEventListener("resize", actualizar);
+    const marco = window.requestAnimationFrame(() => {
+      actualizar();
+    });
+
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        actualizar(entrada);
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    observador.observe(nodo);
 
     return () => {
-      window.removeEventListener("scroll", actualizar);
-      window.removeEventListener("resize", actualizar);
+      window.cancelAnimationFrame(marco);
+      observador.disconnect();
     };
   }, []);
 
