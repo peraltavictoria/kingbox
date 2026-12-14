@@ -33,6 +33,14 @@ export const Revelar = ({
       return;
     }
 
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducir.matches) {
+      const marco = window.requestAnimationFrame(() => {
+        setVisible(true);
+      });
+      return () => window.cancelAnimationFrame(marco);
+    }
+
     let frame = 0;
     const actualizar = () => {
       frame = 0;
@@ -51,6 +59,7 @@ export const Revelar = ({
     actualizar();
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
+    window.addEventListener("load", actualizar);
 
     return () => {
       if (frame) {
@@ -58,6 +67,7 @@ export const Revelar = ({
       }
       window.removeEventListener("scroll", pedir);
       window.removeEventListener("resize", pedir);
+      window.removeEventListener("load", actualizar);
     };
   }, []);
 

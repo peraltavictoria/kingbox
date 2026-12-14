@@ -35,13 +35,13 @@ export const SeccionCuota = ({
     <Contenedor>
       <Revelar className="max-w-2xl" direccion="izquierda">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
-          Membres?a
+          Membresía
         </p>
         <h2 className="mt-3 font-heading text-5xl uppercase leading-[0.9] sm:text-6xl">
-          Cuota e inscripci?n
+          Cuota e inscripción
         </h2>
         <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-          Sin letra chica: una inscripci?n ?nica y una cuota mensual. Pod?s
+          Sin letra chica: una inscripción ?nica y una cuota mensual. Podés
           pagar en efectivo en el club o por transferencia.
         </p>
       </Revelar>
@@ -82,11 +82,11 @@ export const SeccionCuota = ({
             <ul className="mt-6 space-y-2.5 text-sm text-white/70">
               <li className="flex items-start gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                Renov?s mes a mes.
+                Renovás mes a mes.
               </li>
               <li className="flex items-start gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                Vence el mismo d?a de cada mes.
+                Vence el mismo día de cada mes.
               </li>
               <li className="flex items-start gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -124,7 +124,7 @@ export const SeccionCuota = ({
             </p>
             <p className="mt-6 text-sm leading-6 text-muted-foreground">
               Transfer? el monto y adjunt? el comprobante al completar la
-              inscripci?n. Si pag?s en efectivo, lo registramos en el club.
+              inscripción. Si pagás en efectivo, lo registramos en el club.
             </p>
           </div>
         </Revelar>

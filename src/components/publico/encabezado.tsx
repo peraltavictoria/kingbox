@@ -34,6 +34,12 @@ export const Encabezado = () => (
 
       <div className="flex items-center gap-2">
         <Link
+          href="/admin/login"
+          className="hidden text-sm font-medium text-white/50 transition-colors hover:text-white md:inline-flex"
+        >
+          Administrador
+        </Link>
+        <Link
           href="/inscripcion"
           className={cn(
             buttonVariants({ size: "lg" }),
@@ -80,7 +86,17 @@ export const Encabezado = () => (
               ))}
             </nav>
 
-            <div className="mt-auto p-4">
+            <div className="mt-auto flex flex-col gap-3 p-4">
+              <SheetClose
+                render={
+                  <Link
+                    href="/admin/login"
+                    className="inline-flex h-10 w-full items-center justify-center border border-white/20 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  />
+                }
+              >
+                Administrador
+              </SheetClose>
               <SheetClose
                 render={
                   <Link
