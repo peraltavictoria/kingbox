@@ -32,7 +32,7 @@ export default async function Inicio() {
               Nuestras clases
             </h2>
             <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-              Eleg? la disciplina que m?s va con vos. Todas las clases se
+              Elegí la disciplina que más va con vos. Todas las clases se
               adaptan a distintos niveles y las dictan entrenadores del club.
             </p>
           </div>

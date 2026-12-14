@@ -37,7 +37,7 @@ export const Hero = () => (
         </div>
 
         <h1 className="mt-8 font-heading text-[4.5rem] uppercase leading-[0.82] sm:text-8xl xl:text-[9.5rem]">
-          <span className="block">Entren?</span>
+          <span className="block">Entrená</span>
           <span className="block text-primary">fuerte.</span>
         </h1>
 
