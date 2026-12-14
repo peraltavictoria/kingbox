@@ -23,7 +23,10 @@ export default async function Inicio() {
     <>
       <Hero />
 
-      <section id="clases" className="scroll-mt-20 bg-background py-24">
+      <section
+        id="clases"
+        className="scroll-mt-20 overflow-hidden bg-background py-24"
+      >
         <Contenedor>
           <Revelar className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
@@ -46,8 +49,13 @@ export default async function Inicio() {
             </Revelar>
           ) : (
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {clases.map((clase) => (
-                <Revelar key={clase.id}>
+              {clases.map((clase, indice) => (
+                <Revelar
+                  key={clase.id}
+                  className="h-full"
+                  direccion={indice % 2 === 0 ? "izquierda" : "derecha"}
+                  demora={indice * 90}
+                >
                   <TarjetaClase clase={clase} />
                 </Revelar>
               ))}

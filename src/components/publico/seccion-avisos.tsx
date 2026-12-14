@@ -73,7 +73,7 @@ const TarjetaAviso = ({ aviso }: { aviso: Aviso }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
-            Ver m�s
+            Ver m?s
             <ExternalLink className="size-3.5" />
           </Link>
         </CardContent>
@@ -85,10 +85,10 @@ const TarjetaAviso = ({ aviso }: { aviso: Aviso }) => {
 export const SeccionAvisos = ({ avisos }: { avisos: Aviso[] }) => (
   <section
     id="avisos"
-    className="scroll-mt-20 border-y border-border bg-muted/30 py-24"
+    className="scroll-mt-20 overflow-hidden border-y border-border bg-muted/30 py-24"
   >
     <Contenedor>
-      <Revelar className="max-w-2xl">
+      <Revelar className="max-w-2xl" direccion="izquierda">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
           Novedades
         </p>
@@ -108,8 +108,13 @@ export const SeccionAvisos = ({ avisos }: { avisos: Aviso[] }) => (
         </Revelar>
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {avisos.map((aviso) => (
-            <Revelar key={aviso.id}>
+          {avisos.map((aviso, indice) => (
+            <Revelar
+              key={aviso.id}
+              className="h-full"
+              direccion="derecha"
+              demora={indice * 90}
+            >
               <TarjetaAviso aviso={aviso} />
             </Revelar>
           ))}

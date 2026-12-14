@@ -57,9 +57,15 @@ export const SeccionEntrenadores = ({
 }: {
   entrenadores: Entrenador[];
 }) => (
-  <section id="entrenadores" className="scroll-mt-20 bg-background py-24">
+  <section
+    id="entrenadores"
+    className="scroll-mt-20 overflow-hidden bg-background py-24"
+  >
     <Contenedor>
-      <Revelar className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <Revelar
+        className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_auto] lg:items-end"
+        direccion="izquierda"
+      >
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
             El equipo
@@ -68,7 +74,7 @@ export const SeccionEntrenadores = ({
             Entrenadores
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-            Gente que sabe ense�ar, corregir y exigirte en cada clase.
+            Gente que sabe ense?ar, corregir y exigirte en cada clase.
           </p>
         </div>
         <p className="font-heading text-sm uppercase tracking-[0.25em] text-muted-foreground">
@@ -84,8 +90,13 @@ export const SeccionEntrenadores = ({
         </Revelar>
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {entrenadores.map((entrenador) => (
-            <Revelar key={entrenador.id}>
+          {entrenadores.map((entrenador, indice) => (
+            <Revelar
+              key={entrenador.id}
+              className="h-full"
+              direccion="arriba"
+              demora={indice * 90}
+            >
               <TarjetaEntrenador entrenador={entrenador} />
             </Revelar>
           ))}

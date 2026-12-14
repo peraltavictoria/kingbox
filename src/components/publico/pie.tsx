@@ -10,7 +10,10 @@ const ESTILO_ENLACE =
 export const Pie = () => (
   <footer className="border-t border-white/10 bg-black text-white">
     <Contenedor>
-      <Revelar className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+      <Revelar
+        className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3"
+        direccion="arriba"
+      >
         <div className="space-y-4">
           <Logotipo />
           <p className="max-w-xs text-sm leading-6 text-white/60">
@@ -51,7 +54,7 @@ export const Pie = () => (
     <div className="border-t border-white/10">
       <Contenedor>
         <Revelar className="flex flex-col gap-2 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© King Boxing. Todos los derechos reservados.</p>
+          <p>? King Boxing. Todos los derechos reservados.</p>
           <p>Hecho en Argentina.</p>
         </Revelar>
       </Contenedor>

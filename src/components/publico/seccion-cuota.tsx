@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Landmark, Ticket, Wallet } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { Contenedor } from "@/components/publico/contenedor";
 import { Revelar } from "@/components/publico/revelar";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,98 +28,107 @@ export const SeccionCuota = ({
 }: {
   configuracion: ConfiguracionPublica;
 }) => (
-  <section id="cuota" className="scroll-mt-20 bg-background py-24">
+  <section
+    id="cuota"
+    className="scroll-mt-20 overflow-hidden bg-background py-24"
+  >
     <Contenedor>
-      <Revelar className="max-w-2xl">
+      <Revelar className="max-w-2xl" direccion="izquierda">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
-          Membresía
+          Membres?a
         </p>
         <h2 className="mt-3 font-heading text-5xl uppercase leading-[0.9] sm:text-6xl">
-          Cuota e inscripción
+          Cuota e inscripci?n
         </h2>
         <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-          Sin letra chica: una inscripción única y una cuota mensual. Podés
+          Sin letra chica: una inscripci?n ?nica y una cuota mensual. Pod?s
           pagar en efectivo en el club o por transferencia.
         </p>
       </Revelar>
 
-      <Revelar className="mt-12 grid gap-6 lg:grid-cols-3">
-        <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Inscripción
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <Revelar direccion="izquierda" demora={0}>
+          <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+                Inscripci?n
+              </p>
+              <Ticket className="size-5 text-primary" />
+            </div>
+            <p className="mt-6 font-heading text-5xl uppercase leading-none">
+              {textoMonto(configuracion.montoInscripcion)}
             </p>
-            <Ticket className="size-5 text-primary" />
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">
+              Pago ?nico
+            </p>
+            <BeneficiosInscripcion />
           </div>
-          <p className="mt-6 font-heading text-5xl uppercase leading-none">
-            {textoMonto(configuracion.montoInscripcion)}
-          </p>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">
-            Pago único
-          </p>
-          <BeneficiosInscripcion />
-        </div>
+        </Revelar>
 
-        <div className="flex flex-col rounded-2xl bg-black p-6 text-white ring-1 ring-primary/40">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
-              Cuota mensual
+        <Revelar direccion="abajo" demora={120}>
+          <div className="flex h-full flex-col rounded-2xl bg-black p-6 text-white ring-1 ring-primary/40">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+                Cuota mensual
+              </p>
+              <Wallet className="size-5 text-primary" />
+            </div>
+            <p className="mt-6 font-heading text-5xl uppercase leading-none text-primary">
+              {textoMonto(configuracion.cuotaMensual)}
             </p>
-            <Wallet className="size-5 text-primary" />
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-white/50">
+              Por mes
+            </p>
+            <ul className="mt-6 space-y-2.5 text-sm text-white/70">
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                Renov?s mes a mes.
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                Vence el mismo d?a de cada mes.
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                Efectivo en el club o transferencia.
+              </li>
+            </ul>
+            <Link
+              href="/inscripcion"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-8 h-11 w-full gap-2 text-base font-semibold",
+              )}
+            >
+              Inscribite
+              <ArrowRight />
+            </Link>
           </div>
-          <p className="mt-6 font-heading text-5xl uppercase leading-none text-primary">
-            {textoMonto(configuracion.cuotaMensual)}
-          </p>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-white/50">
-            Por mes
-          </p>
-          <ul className="mt-6 space-y-2.5 text-sm text-white/70">
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-              Renovás mes a mes.
-            </li>
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-              Vence el mismo día de cada mes.
-            </li>
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-              Efectivo en el club o transferencia.
-            </li>
-          </ul>
-          <Link
-            href="/inscripcion"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-8 h-11 w-full gap-2 text-base font-semibold",
-            )}
-          >
-            Inscribite
-            <ArrowRight />
-          </Link>
-        </div>
+        </Revelar>
 
-        <div className="flex flex-col rounded-2xl border border-border bg-muted/40 p-6">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Transferencia
+        <Revelar direccion="derecha" demora={240}>
+          <div className="flex h-full flex-col rounded-2xl border border-border bg-muted/40 p-6">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+                Transferencia
+              </p>
+              <Landmark className="size-5 text-primary" />
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">Alias</p>
+            <p className="mt-1 break-all font-heading text-3xl uppercase tracking-wide">
+              {configuracion.aliasTransferencia}
             </p>
-            <Landmark className="size-5 text-primary" />
+            <p className="mt-4 text-sm text-muted-foreground">Titular</p>
+            <p className="mt-1 text-base font-semibold">
+              {configuracion.titular}
+            </p>
+            <p className="mt-6 text-sm leading-6 text-muted-foreground">
+              Transfer? el monto y adjunt? el comprobante al completar la
+              inscripci?n. Si pag?s en efectivo, lo registramos en el club.
+            </p>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">Alias</p>
-          <p className="mt-1 break-all font-heading text-3xl uppercase tracking-wide">
-            {configuracion.aliasTransferencia}
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">Titular</p>
-          <p className="mt-1 text-base font-semibold">
-            {configuracion.titular}
-          </p>
-          <p className="mt-6 text-sm leading-6 text-muted-foreground">
-            Transferí el monto y adjuntá el comprobante al completar la
-            inscripción. Si pagás en efectivo, lo registramos en el club.
-          </p>
-        </div>
-      </Revelar>
+        </Revelar>
+      </div>
     </Contenedor>
   </section>
 );

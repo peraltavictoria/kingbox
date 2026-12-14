@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { Contenedor } from "@/components/publico/contenedor";
 import { Revelar } from "@/components/publico/revelar";
 import { TablaHorarios } from "@/components/publico/tabla-horarios";
@@ -10,7 +10,10 @@ import type { ClaseConHorarios } from "@/lib/clases";
 export const SeccionHorarios = ({ clases }: { clases: ClaseConHorarios[] }) => (
   <section id="horarios" className="scroll-mt-20 bg-black py-24 text-white">
     <Contenedor>
-      <Revelar className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <Revelar
+        className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"
+        direccion="izquierda"
+      >
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-primary sm:text-sm">
             <CalendarDays className="size-4" />
@@ -36,7 +39,7 @@ export const SeccionHorarios = ({ clases }: { clases: ClaseConHorarios[] }) => (
         </Link>
       </Revelar>
 
-      <Revelar className="mt-10">
+      <Revelar className="mt-10" direccion="arriba" demora={100}>
         <TablaHorarios clases={clases} />
       </Revelar>
     </Contenedor>

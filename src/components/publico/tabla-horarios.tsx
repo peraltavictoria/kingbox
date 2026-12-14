@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import type { ClaseConHorarios } from "@/lib/clases";
 import { DIAS_CORTOS, formatearHora } from "@/lib/horarios";

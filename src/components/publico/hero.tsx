@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { Contenedor } from "@/components/publico/contenedor";
 import { Revelar } from "@/components/publico/revelar";
 import { buttonVariants } from "@/components/ui/button";
@@ -29,7 +29,7 @@ export const Hero = () => (
     />
 
     <Contenedor className="grid min-h-[calc(100svh-4rem)] gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
-      <Revelar className="max-w-4xl">
+      <Revelar className="max-w-4xl" direccion="izquierda">
         <div className="flex items-center gap-4">
           <span className="h-px w-10 bg-primary" />
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-white/70 sm:text-sm">
@@ -71,7 +71,11 @@ export const Hero = () => (
         </div>
       </Revelar>
 
-      <Revelar className="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+      <Revelar
+        className="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+        direccion="derecha"
+        demora={120}
+      >
         <p className="font-heading text-sm uppercase tracking-[0.3em] text-primary">
           King Boxing
         </p>
