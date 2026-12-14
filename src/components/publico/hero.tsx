@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 import { Contenedor } from "@/components/publico/contenedor";
+import { Revelar } from "@/components/publico/revelar";
 import { buttonVariants } from "@/components/ui/button";
 
 export const Hero = () => (
@@ -16,19 +17,19 @@ export const Hero = () => (
       fill
       priority
       sizes="100vw"
-      className="-z-20 object-cover object-center opacity-35"
+      className="-z-20 object-cover object-center opacity-55 brightness-110"
     />
     <div
       aria-hidden
-      className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/35"
+      className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/65 to-black/25"
     />
     <div
       aria-hidden
-      className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-transparent to-black/40"
+      className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-transparent to-black/30"
     />
 
     <Contenedor className="grid min-h-[calc(100svh-4rem)] gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
-      <div className="max-w-4xl">
+      <Revelar className="max-w-4xl">
         <div className="flex items-center gap-4">
           <span className="h-px w-10 bg-primary" />
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-white/70 sm:text-sm">
@@ -37,13 +38,13 @@ export const Hero = () => (
         </div>
 
         <h1 className="mt-8 font-heading text-[4.5rem] uppercase leading-[0.82] sm:text-8xl xl:text-[9.5rem]">
-          <span className="block">Entrená</span>
+          <span className="block">Entren?</span>
           <span className="block text-primary">fuerte.</span>
         </h1>
 
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <p className="max-w-lg text-base leading-7 text-white/75 sm:text-lg">
-            Kickboxing, boxing fitness y defensa personal. Clases con técnica,
+            Kickboxing, boxing fitness y defensa personal. Clases con t?cnica,
             ritmo y trabajo de verdad.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -68,9 +69,9 @@ export const Hero = () => (
             </Link>
           </div>
         </div>
-      </div>
+      </Revelar>
 
-      <div className="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+      <Revelar className="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
         <p className="font-heading text-sm uppercase tracking-[0.3em] text-primary">
           King Boxing
         </p>
@@ -78,15 +79,15 @@ export const Hero = () => (
           {[
             {
               nombre: "Kickboxing",
-              detalle: "Técnica, contacto y progreso real",
+              detalle: "T?cnica, contacto y progreso real",
             },
             {
               nombre: "Boxing fitness",
-              detalle: "Potencia, cardio y coordinación",
+              detalle: "Potencia, cardio y coordinaci?n",
             },
             {
               nombre: "Defensa personal",
-              detalle: "Recursos útiles para el día a día",
+              detalle: "Recursos ?tiles para el d?a a d?a",
             },
           ].map((item, indice) => (
             <div
@@ -105,7 +106,7 @@ export const Hero = () => (
             </div>
           ))}
         </div>
-      </div>
+      </Revelar>
     </Contenedor>
   </section>
 );
