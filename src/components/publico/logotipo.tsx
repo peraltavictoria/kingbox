@@ -6,14 +6,14 @@ export const Logotipo = ({ className }: { className?: string }) => (
   <Link
     href="/"
     aria-label="King Boxing, inicio"
-    className={cn("flex items-center gap-3", className)}
+    className={cn("flex items-center gap-2.5", className)}
   >
     <Image
       src="/logo-kingbox.jpg"
       alt=""
-      width={56}
-      height={56}
-      className="size-12 rounded-full object-cover ring-1 ring-white/15"
+      width={40}
+      height={40}
+      className="size-9 rounded-full object-cover ring-1 ring-white/15"
       priority
     />
     <span className="font-heading text-2xl font-semibold uppercase leading-none tracking-wide">
