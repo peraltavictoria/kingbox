@@ -41,8 +41,8 @@ export const Hero = () => (
 
         <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <p className="max-w-lg text-base leading-7 text-white/65 sm:text-lg">
-            Kickboxing, boxing fitness y defensa personal. T�cnica real,
-            constancia y un lugar donde se entrena en serio.
+            Kickboxing, boxing fitness y defensa personal. Clases con técnica,
+            ritmo y trabajo de verdad.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
