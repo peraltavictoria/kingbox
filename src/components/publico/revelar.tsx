@@ -41,18 +41,17 @@ export const Revelar = ({
     };
 
     const marco = window.requestAnimationFrame(actualizar);
+    const t = window.setTimeout(actualizar, 120);
     window.addEventListener("scroll", actualizar, { passive: true });
-    document.addEventListener("scroll", actualizar, {
-      passive: true,
-      capture: true,
-    });
     window.addEventListener("resize", actualizar);
+    window.addEventListener("load", actualizar);
 
     return () => {
       window.cancelAnimationFrame(marco);
+      window.clearTimeout(t);
       window.removeEventListener("scroll", actualizar);
-      document.removeEventListener("scroll", actualizar, true);
       window.removeEventListener("resize", actualizar);
+      window.removeEventListener("load", actualizar);
     };
   }, []);
 
