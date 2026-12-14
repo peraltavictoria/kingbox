@@ -18,11 +18,6 @@ export const Hero = () => (
       className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[38%] border-l border-white/10 lg:block"
     >
       <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0%,transparent_48%,rgba(220,38,38,0.18)_48%,rgba(220,38,38,0.18)_50%,transparent_50%,transparent_100%)]" />
-      <div className="absolute bottom-10 left-8">
-        <p className="font-heading text-[11rem] leading-[0.8] text-white/[0.06]">
-          KB
-        </p>
-      </div>
     </div>
 
     <Contenedor className="grid min-h-[calc(100svh-4rem)] gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
@@ -35,13 +30,13 @@ export const Hero = () => (
         </div>
 
         <h1 className="mt-8 font-heading text-[4.5rem] uppercase leading-[0.82] sm:text-8xl xl:text-[9.5rem]">
-          <span className="block">Entrená</span>
+          <span className="block">Entren�</span>
           <span className="block text-primary">fuerte.</span>
         </h1>
 
         <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <p className="max-w-lg text-base leading-7 text-white/65 sm:text-lg">
-            Kickboxing, boxing fitness y defensa personal. Clases con técnica,
+            Kickboxing, boxing fitness y defensa personal. Clases con t�cnica,
             ritmo y trabajo de verdad.
           </p>
           <div className="flex flex-wrap gap-3">

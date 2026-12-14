@@ -1,4 +1,5 @@
 import { asc, eq } from "drizzle-orm";
+import { cacheTag } from "next/cache";
 import { db } from "@/db";
 import { entrenadores, type Entrenador } from "@/db/schema";
 import type {
@@ -12,12 +13,16 @@ export const listarEntrenadores = async (): Promise<Entrenador[]> =>
     .from(entrenadores)
     .orderBy(asc(entrenadores.orden), asc(entrenadores.nombre));
 
-export const listarEntrenadoresPublicos = async (): Promise<Entrenador[]> =>
-  db
+export const listarEntrenadoresPublicos = async (): Promise<Entrenador[]> => {
+  "use cache";
+  cacheTag("entrenadores");
+
+  return db
     .select()
     .from(entrenadores)
     .where(eq(entrenadores.activo, true))
     .orderBy(asc(entrenadores.orden), asc(entrenadores.nombre));
+};
 
 export const insertarEntrenador = async (
   datos: DatosEntrenador,

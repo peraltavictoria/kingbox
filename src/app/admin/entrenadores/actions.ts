@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import {
   desactivarEntrenador,
   insertarEntrenador,
@@ -28,6 +28,7 @@ export const crearEntrenador = async (datos: unknown) => {
 
   revalidatePath("/admin/entrenadores");
   revalidatePath("/");
+  updateTag("entrenadores");
 
   return { ok: true, entrenador };
 };
@@ -49,6 +50,7 @@ export const actualizarEntrenador = async (datos: unknown) => {
 
   revalidatePath("/admin/entrenadores");
   revalidatePath("/");
+  updateTag("entrenadores");
 
   return { ok: true, entrenador };
 };
@@ -70,6 +72,7 @@ export const darDeBajaEntrenador = async (datos: unknown) => {
 
   revalidatePath("/admin/entrenadores");
   revalidatePath("/");
+  updateTag("entrenadores");
 
   return { ok: true, entrenador };
 };
