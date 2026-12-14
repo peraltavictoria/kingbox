@@ -29,32 +29,23 @@ export const Revelar = ({
       return () => window.cancelAnimationFrame(marco);
     }
 
-    const rect = nodo.getBoundingClientRect();
-    const enVista = rect.top < window.innerHeight && rect.bottom > 0;
-    const marco = window.requestAnimationFrame(() => {
-      setVisible(enVista);
-    });
-
     const observador = new IntersectionObserver(
       ([entrada]) => {
         setVisible(entrada.isIntersecting);
       },
-      { threshold: 0.1 },
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" },
     );
 
     observador.observe(nodo);
-    return () => {
-      window.cancelAnimationFrame(marco);
-      observador.disconnect();
-    };
+    return () => observador.disconnect();
   }, []);
 
   return (
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
+        "transition-all duration-700 ease-out will-change-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
+        visible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0",
         className,
       )}
     >
