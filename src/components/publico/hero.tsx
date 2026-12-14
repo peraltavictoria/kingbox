@@ -43,7 +43,7 @@ export const Hero = () => (
 
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <p className="max-w-lg text-base leading-7 text-white/75 sm:text-lg">
-            Kickboxing, boxing fitness y defensa personal. Clases con t?cnica,
+            Kickboxing, boxing fitness y defensa personal. Clases con técnica,
             ritmo y trabajo de verdad.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -78,15 +78,15 @@ export const Hero = () => (
           {[
             {
               nombre: "Kickboxing",
-              detalle: "T?cnica, contacto y progreso real",
+              detalle: "Técnica, contacto y progreso real",
             },
             {
               nombre: "Boxing fitness",
-              detalle: "Potencia, cardio y coordinaci?n",
+              detalle: "Potencia, cardio y coordinación",
             },
             {
               nombre: "Defensa personal",
-              detalle: "Recursos ?tiles para el d?a a d?a",
+              detalle: "Recursos útiles para el día a día",
             },
           ].map((item, indice) => (
             <div

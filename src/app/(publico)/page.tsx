@@ -39,7 +39,7 @@ export default async function Inicio() {
 
           {clases.length === 0 ? (
             <p className="mt-12 rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
-              Estamos armando la grilla de clases. Volv? a visitarnos pronto.
+              Estamos armando la grilla de clases. Volvé a visitarnos pronto.
             </p>
           ) : (
             <div className="mt-12 grid gap-6 md:grid-cols-2">
