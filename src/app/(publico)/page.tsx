@@ -1,11 +1,16 @@
 import { Contenedor } from "@/components/publico/contenedor";
 import { Hero } from "@/components/publico/hero";
+import { SeccionCuota } from "@/components/publico/seccion-cuota";
 import { SeccionHorarios } from "@/components/publico/seccion-horarios";
 import { TarjetaClase } from "@/components/publico/tarjeta-clase";
 import { listarClasesPublicas } from "@/lib/clases";
+import { obtenerConfiguracionPublica } from "@/lib/configuracion";
 
 export default async function Inicio() {
-  const clases = await listarClasesPublicas();
+  const [clases, configuracion] = await Promise.all([
+    listarClasesPublicas(),
+    obtenerConfiguracionPublica(),
+  ]);
 
   return (
     <>
@@ -41,6 +46,8 @@ export default async function Inicio() {
       </section>
 
       <SeccionHorarios clases={clases} />
+
+      <SeccionCuota configuracion={configuracion} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { actualizarConfiguracion } from "@/lib/configuracion";
 import { exigirDueno } from "@/lib/sesion";
 import {
@@ -21,6 +21,7 @@ export const guardarConfiguracion = async (datos: DatosConfiguracion) => {
 
   revalidatePath("/admin/configuracion");
   revalidatePath("/");
+  updateTag("configuracion");
 
   return { ok: true, configuracion };
 };

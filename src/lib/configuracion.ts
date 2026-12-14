@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { cacheTag } from "next/cache";
 import { db } from "@/db";
 import { config as tablaConfig, type Config } from "@/db/schema";
 import type { DatosConfiguracion } from "./validaciones/configuracion";
@@ -36,9 +37,20 @@ export const actualizarConfiguracion = async (
   return filas[0];
 };
 
-export const obtenerConfiguracionPublica = async () => {
-  const { cuotaMensual, montoInscripcion, aliasTransferencia, titular } =
-    await obtenerConfiguracion();
-
-  return { cuotaMensual, montoInscripcion, aliasTransferencia, titular };
+export type ConfiguracionPublica = {
+  cuotaMensual: number;
+  montoInscripcion: number;
+  aliasTransferencia: string;
+  titular: string;
 };
+
+export const obtenerConfiguracionPublica =
+  async (): Promise<ConfiguracionPublica> => {
+    "use cache";
+    cacheTag("configuracion");
+
+    const { cuotaMensual, montoInscripcion, aliasTransferencia, titular } =
+      await obtenerConfiguracion();
+
+    return { cuotaMensual, montoInscripcion, aliasTransferencia, titular };
+  };
