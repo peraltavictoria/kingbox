@@ -32,7 +32,7 @@ export const Revelar = ({
       ([entrada]) => {
         setVisible(entrada.isIntersecting);
       },
-      { threshold: 0.15 },
+      { threshold: 0.1, rootMargin: "-10% 0px -10% 0px" },
     );
 
     observador.observe(nodo);
@@ -43,8 +43,8 @@ export const Revelar = ({
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-1000 ease-out",
-        visible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0",
+        "transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity]",
+        visible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0",
         className,
       )}
     >
