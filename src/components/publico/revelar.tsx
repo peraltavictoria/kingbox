@@ -41,21 +41,15 @@ export const Revelar = ({
       return () => window.cancelAnimationFrame(marco);
     }
 
-    const actualizar = () => {
-      const rect = nodo.getBoundingClientRect();
-      const alto = window.innerHeight || document.documentElement.clientHeight;
-      const margen = alto * 0.12;
-      const dentro = rect.top < alto - margen && rect.bottom > margen;
-      setVisible(dentro);
-    };
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        setVisible(entrada.isIntersecting);
+      },
+      { threshold: 0.1, rootMargin: "-8% 0px -8% 0px" },
+    );
 
-    actualizar();
-    window.addEventListener("scroll", actualizar, { passive: true });
-    window.addEventListener("resize", actualizar);
-    return () => {
-      window.removeEventListener("scroll", actualizar);
-      window.removeEventListener("resize", actualizar);
-    };
+    observador.observe(nodo);
+    return () => observador.disconnect();
   }, []);
 
   return (
