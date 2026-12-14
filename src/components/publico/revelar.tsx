@@ -29,6 +29,12 @@ export const Revelar = ({
       return () => window.cancelAnimationFrame(marco);
     }
 
+    const rect = nodo.getBoundingClientRect();
+    const enVista = rect.top < window.innerHeight && rect.bottom > 0;
+    const marco = window.requestAnimationFrame(() => {
+      setVisible(enVista);
+    });
+
     const observador = new IntersectionObserver(
       ([entrada]) => {
         setVisible(entrada.isIntersecting);
@@ -37,7 +43,10 @@ export const Revelar = ({
     );
 
     observador.observe(nodo);
-    return () => observador.disconnect();
+    return () => {
+      window.cancelAnimationFrame(marco);
+      observador.disconnect();
+    };
   }, []);
 
   return (
