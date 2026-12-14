@@ -33,7 +33,7 @@ export const Revelar = ({
       ([entrada]) => {
         setVisible(entrada.isIntersecting);
       },
-      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.1 },
     );
 
     observador.observe(nodo);
