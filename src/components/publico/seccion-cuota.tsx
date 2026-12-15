@@ -41,7 +41,7 @@ export const SeccionCuota = ({
           Cuota e inscripción
         </h2>
         <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">
-          Sin letra chica: una inscripción ?nica y una cuota mensual. Podés
+          Sin letra chica: una inscripción única y una cuota mensual. Podés
           pagar en efectivo en el club o por transferencia.
         </p>
       </Revelar>
@@ -51,7 +51,7 @@ export const SeccionCuota = ({
           <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                Inscripci?n
+                Inscripción
               </p>
               <Ticket className="size-5 text-primary" />
             </div>
@@ -59,7 +59,7 @@ export const SeccionCuota = ({
               {textoMonto(configuracion.montoInscripcion)}
             </p>
             <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">
-              Pago ?nico
+              Pago único
             </p>
             <BeneficiosInscripcion />
           </div>
@@ -123,7 +123,7 @@ export const SeccionCuota = ({
               {configuracion.titular}
             </p>
             <p className="mt-6 text-sm leading-6 text-muted-foreground">
-              Transfer? el monto y adjunt? el comprobante al completar la
+              Transferí el monto y adjuntá el comprobante al completar la
               inscripción. Si pagás en efectivo, lo registramos en el club.
             </p>
           </div>

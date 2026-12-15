@@ -14,6 +14,7 @@ Diseño de referencia (home y panel admin): https://claude.ai/artifact/WqoihTTL2
 - Todo dato que llega del cliente se valida con Zod en el servidor, aunque el formulario ya valide.
 - El estado de pago (pagado, impago) se calcula al consultar, a partir de la fecha del último pago confirmado más un mes. No se guarda ni se actualiza con procesos diarios. La baja sí se guarda y no cuenta como impago.
 - Al empezar una tarea que edita archivos existentes, corré git fetch y git status -sb. Si la rama está atrasada respecto del remoto, avisame y esperá a que haga pull antes de editar.
+- Los textos con acentos y ñ se escriben en UTF-8 real. Nunca los reemplaces por `?` ni los escribas con redirecciones de shell (`>`, `echo`, `Set-Content`); editá los archivos con el editor o la herramienta de edición. `npm run test` falla si queda un acento perdido.
 
 ## No construir
 Cobro automático con pasarelas (la transferencia se confirma a mano con el comprobante y el efectivo se registra en persona), emails automáticos, app móvil nativa, múltiples roles de usuario (hay un solo dueño), validación automática de comprobantes. Solo web y online, sin modo offline.
